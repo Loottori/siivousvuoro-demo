@@ -1,5 +1,193 @@
 .app {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px 16px;
+}
+
+/* Yläpalkki --------------------------------------------------------------- */
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.date {
+  color: #1f2328;
+  font-weight: 600;
+}
+
+button.secondary {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2328;
+}
+
+button.secondary:hover {
+  border-color: var(--muted);
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Päivänäkymä ------------------------------------------------------------- */
+
+.day-view {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Kapealla näytöllä aikajana vierii vaakasuunnassa, sivu ei */
+.timeline-scroll {
+  overflow-x: auto;
+}
+
+.timeline {
+  min-width: 860px;
+}
+
+.timeline-header,
+.timeline-row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+}
+
+.timeline-row {
+  border-top: 1px solid var(--border);
+}
+
+.timeline-row.is-absent .track {
+  background: repeating-linear-gradient(-45deg, #fff, #fff 6px, #fbeef0 6px, #fbeef0 12px);
+}
+
+/* Nimisarake pysyy paikallaan, kun aikajanaa vieritetään sivusuunnassa */
+.employee-cell {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px;
+  border-right: 1px solid var(--border);
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .timeline-header,
+  .timeline-row {
+    grid-template-columns: 130px 1fr;
+  }
+}
+
+.employee-cell .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.track {
+  position: relative;
+  min-height: 76px;
+  margin: 0 16px;
+}
+
+.hour-scale {
+  min-height: 28px;
+}
+
+.hour-label {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hour-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #e6e8ec;
+}
+
+.work-hours {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  background: #eef3fb;
+  border-radius: 4px;
+}
+
+.visit-block {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 6px;
+  overflow: hidden;
+  border-radius: 5px;
+  border-left: 4px solid var(--accent);
+  background: #dce8f8;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.visit-block span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visit-time {
+  font-weight: 600;
+}
+
+.visit-area {
+  color: var(--muted);
+}
+
+.visit-block.status-reassigned {
+  border-left-color: var(--ok);
+  background: #dcf1e5;
+}
+
+.visit-block.status-to_reschedule {
+  border-left-color: var(--warning);
+  background: #fbead6;
+}
+
+/* Merkit ------------------------------------------------------------------ */
+
+.badge {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.badge-danger {
+  background: #fbe3e7;
+  color: var(--danger);
 }
