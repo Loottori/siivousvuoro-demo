@@ -4,7 +4,7 @@ Selaimessa toimiva minidemo siivousyrityksen päivittäiseen työnjohtoon.
 
 **Ongelma:** siivooja sairastuu aamulla, ja hänen päivän käyntinsä on siirrettävä korvaajille nopeasti ja oikein perustein.
 
-**Demo:** https://KÄYTTÄJÄ.github.io/siivousvuoro-demo/ <!-- päivitetään julkaisun jälkeen -->
+**Demo:** https://loottori.github.io/siivousvuoro-demo/
 
 Kaikki henkilöt, asiakkaat ja tiedot ovat kuvitteellisia.
 
