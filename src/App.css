@@ -30,16 +30,290 @@
   font-weight: 600;
 }
 
-button.secondary {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
+/* Palautus on demon tärkein apupainike: selvästi näkyvä, mutta ei kilpaile Vahvista-painikkeiden kanssa */
+.reset-button {
+  padding: 8px 16px;
+  border: 2px solid var(--accent);
   border-radius: 6px;
   background: #fff;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.reset-button:hover {
+  background: #eef3fb;
+}
+
+button.primary {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.primary:hover {
+  background: #1659ad;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+
+.link-button:hover {
+  color: var(--warning);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Ohjeruutu --------------------------------------------------------------- */
+
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid #b9d0f0;
+  border-radius: 8px;
+  background: #eef3fb;
+}
+
+.intro p {
+  flex: 1;
+  margin: 0;
+}
+
+.close-button {
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.close-button:hover {
   color: #1f2328;
 }
 
-button.secondary:hover {
-  border-color: var(--muted);
+/* Paneelit: korvaajaa odottavat ja siirrettävät ----------------------------- */
+
+.panel {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.panel-warning {
+  border-color: #f0c99a;
+  background: #fffaf3;
+}
+
+.visit-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.visit-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--danger);
+  border-radius: 6px;
+}
+
+.visit-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.visit-card-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.visit-card-header p {
+  margin: 2px 0 0;
+}
+
+.visit-card-footer {
+  margin-top: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eef0f3;
+  font-size: 0.75rem;
+}
+
+.callout {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.callout p {
+  margin: 0 0 8px;
+}
+
+.callout-warning {
+  border: 1px solid #f0c99a;
+  background: #fdf0df;
+  color: #7a4206;
+}
+
+.callout-danger {
+  border: 1px solid #f2b8c2;
+  background: #fbeef0;
+}
+
+/* Ehdokaslista */
+
+.candidates {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.candidate {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 2fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.candidate.is-best {
+  border-color: #9fd3b6;
+  background: #f3fbf6;
+}
+
+.candidate-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.candidate-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.score-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.points-positive {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.points-negative {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.score {
+  min-width: 3.5em;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .candidate {
+    grid-template-columns: 1fr auto;
+  }
+
+  .score-parts {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .candidate button {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+/* Karsitut */
+
+.rejected {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.rejected summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.rejected > ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.reasons {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  color: var(--danger);
+}
+
+/* Siirrettävät */
+
+.reschedule-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
 }
 
 .note {
@@ -177,6 +451,29 @@ button.secondary:hover {
   background: #fbead6;
 }
 
+/* Siivooja on poissa ja käynti odottaa korvaajaa */
+.visit-block.is-waiting {
+  border: 1px dashed var(--danger);
+  border-left: 4px solid var(--danger);
+  background: #fff;
+}
+
+.sick-button {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--danger);
+  font-size: 0.75rem;
+}
+
+.sick-button:hover {
+  border-color: var(--danger);
+  background: #fbeef0;
+}
+
 /* Merkit ------------------------------------------------------------------ */
 
 .badge {
@@ -190,4 +487,9 @@ button.secondary:hover {
 .badge-danger {
   background: #fbe3e7;
   color: var(--danger);
+}
+
+.badge-ok {
+  background: #d7f0e2;
+  color: var(--ok);
 }

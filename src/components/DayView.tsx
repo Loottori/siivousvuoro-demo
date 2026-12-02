@@ -1,16 +1,25 @@
 // Päivänäkymä: jokainen siivooja on oma rivinsä, ja hänen käyntinsä näkyvät palkkeina aikajanalla.
 // Aikajanalta näkee suoraan, missä on vapaata aikaa. Korvaajan etsintä perustuu samaan tietoon.
 
+import { needsSubstitute } from '../domain/substitutes'
+import { toMinutes } from '../domain/time'
 import type { DemoState, IsoDate, Visit } from '../domain/types'
-import { endTime, toMinutes } from '../domain/time'
-import { formatTime, languageLabels, qualificationLabels, statusLabels } from './labels'
+import {
+  absenceLabels,
+  formatTime,
+  formatTimeRange,
+  languageLabels,
+  qualificationLabels,
+  statusLabels,
+} from './labels'
 
 interface DayViewProps {
   state: DemoState
   date: IsoDate
+  onMarkSick: (employeeId: string) => void
 }
 
-export function DayView({ state, date }: DayViewProps) {
+export function DayView({ state, date, onMarkSick }: DayViewProps) {
   const areaById = new Map(state.areas.map((a) => [a.id, a]))
   const siteById = new Map(state.sites.map((s) => [s.id, s]))
   const employeeById = new Map(state.employees.map((e) => [e.id, e]))
@@ -52,12 +61,23 @@ export function DayView({ state, date }: DayViewProps) {
               <div key={employee.id} className={`timeline-row${absence ? ' is-absent' : ''}`}>
                 <div className="employee-cell">
                   <strong>{employee.name}</strong>
-                  {absence && <span className="badge badge-danger">Poissa</span>}
                   <span className="meta">
                     {areaById.get(employee.homeAreaId)?.name} · {formatTime(employee.workStart)}–
                     {formatTime(employee.workEnd)}
                   </span>
                   <span className="meta">{employee.languages.map((l) => languageLabels[l]).join(', ')}</span>
+                  {absence ? (
+                    <span className="badge badge-danger">{absenceLabels[absence.reason]}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="sick-button"
+                      onClick={() => onMarkSick(employee.id)}
+                      aria-label={`Merkitse ${employee.name} sairaaksi`}
+                    >
+                      Merkitse sairaaksi
+                    </button>
+                  )}
                 </div>
 
                 <div className="track">
@@ -82,6 +102,7 @@ export function DayView({ state, date }: DayViewProps) {
                         originalEmployeeName={
                           visit.originalEmployeeId ? employeeById.get(visit.originalEmployeeId)?.name : undefined
                         }
+                        waitingForSubstitute={needsSubstitute(state, visit)}
                         left={toPercent(start)}
                         width={toPercent(start + visit.durationMinutes) - toPercent(start)}
                       />
@@ -103,16 +124,26 @@ interface VisitBlockProps {
   areaName: string
   requirements: string[]
   originalEmployeeName?: string
+  waitingForSubstitute: boolean
   left: number
   width: number
 }
 
-function VisitBlock({ visit, customerName, areaName, requirements, originalEmployeeName, left, width }: VisitBlockProps) {
-  const timeRange = `${formatTime(visit.start)}–${formatTime(endTime(visit.start, visit.durationMinutes))}`
+function VisitBlock({
+  visit,
+  customerName,
+  areaName,
+  requirements,
+  originalEmployeeName,
+  waitingForSubstitute,
+  left,
+  width,
+}: VisitBlockProps) {
+  const timeRange = formatTimeRange(visit.start, visit.durationMinutes)
   // Työkaluvihje näyttää kaikki tiedot, vaikka kapeaan palkkiin ei mahdu kaikki teksti
   const details = [
     `${timeRange} ${customerName} (${areaName})`,
-    `Tila: ${statusLabels[visit.status]}`,
+    `Tila: ${waitingForSubstitute ? 'Korvaajaa odottaa' : statusLabels[visit.status]}`,
     requirements.length > 0 ? `Vaatii: ${requirements.join(', ')}` : 'Ei pätevyysvaatimuksia',
     originalEmployeeName ? `Alun perin: ${originalEmployeeName}` : null,
   ]
@@ -121,7 +152,7 @@ function VisitBlock({ visit, customerName, areaName, requirements, originalEmplo
 
   return (
     <div
-      className={`visit-block status-${visit.status}`}
+      className={`visit-block status-${visit.status}${waitingForSubstitute ? ' is-waiting' : ''}`}
       style={{ left: `${left}%`, width: `${width}%` }}
       title={details}
     >
